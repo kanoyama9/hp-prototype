@@ -2,70 +2,67 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Button from '@/components/ui/Button';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 
 export default function Home() {
   return (
-    <div className="bg-white">
+    <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center bg-gradient-to-r from-blue-600 to-blue-800 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-5xl md:text-6xl font-bold mb-6"
-          >
-            革新的なソリューションで
-            <br />
-            ビジネスの成長を支援
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl mb-8"
-          >
-            私たちは最新のテクノロジーで企業の課題を解決します
-          </motion.p>
+      <section className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex gap-4 justify-center"
+            transition={{ duration: 0.8 }}
+            className="space-y-8"
           >
-            <Link
-              href="/contact"
-              className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
+              革新的なソリューションで
+              <br />
+              ビジネスの成長を支援
+            </h1>
+            <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
+              私たちは最新のテクノロジーで企業の課題を解決します
+            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center pt-8"
             >
-              お問い合わせ
-            </Link>
-            <Link
-              href="/business"
-              className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors"
-            >
-              事業内容を見る
-            </Link>
+              <Link href="/contact">
+                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-base px-8 py-6 h-auto">
+                  お問い合わせ
+                </Button>
+              </Link>
+              <Link href="/business">
+                <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-blue-600 text-base px-8 py-6 h-auto">
+                  事業内容を見る
+                </Button>
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 lg:py-32 bg-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-16 space-y-4"
           >
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">事業内容</h2>
-            <p className="text-xl text-gray-600">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">事業内容</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               幅広い分野で高品質なサービスを提供しています
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             {[
               {
                 title: 'システム開発',
@@ -86,12 +83,15 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 p-8 rounded-lg hover:shadow-lg transition-shadow"
               >
-                <h3 className="text-2xl font-semibold text-gray-900 mb-4">
-                  {service.title}
-                </h3>
-                <p className="text-gray-600">{service.description}</p>
+                <Card className="h-full hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="space-y-4 p-8">
+                    <CardTitle className="text-2xl">{service.title}</CardTitle>
+                    <CardDescription className="text-base leading-relaxed">
+                      {service.description}
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
               </motion.div>
             ))}
           </div>
@@ -99,38 +99,28 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-gray-900 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h2
+      <section className="py-24 lg:py-32 bg-muted/50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-4xl font-bold mb-8"
+            className="space-y-8"
           >
-            一緒に働きませんか？
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-xl mb-8"
-          >
-            私たちは常に新しい仲間を募集しています
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-          >
-            <Link
-              href="/recruit"
-              className="bg-white text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-block"
-            >
-              採用情報を見る
-            </Link>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+              一緒に働きませんか？
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              私たちは常に新しい仲間を募集しています
+            </p>
+            <div className="pt-4">
+              <Link href="/recruit">
+                <Button size="lg" className="text-base px-8 py-6 h-auto">
+                  採用情報を見る
+                </Button>
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>

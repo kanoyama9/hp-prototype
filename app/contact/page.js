@@ -2,6 +2,11 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
+import Textarea from '@/components/ui/Textarea';
+import Label from '@/components/ui/Label';
+import { Card, CardContent } from '@/components/ui/Card';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -34,175 +39,147 @@ export default function Contact() {
   };
 
   return (
-    <div className="bg-white">
+    <div className="flex flex-col">
       {/* Page Header */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-5xl font-bold mb-4"
-          >
-            お問い合わせ
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl"
-          >
-            ご質問・ご相談はお気軽にどうぞ
-          </motion.p>
-        </div>
-      </section>
-
-      {/* Contact Form */}
-      <section className="py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white py-24 lg:py-32">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="bg-white"
+            className="space-y-4"
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  お名前 <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition"
-                  placeholder="山田太郎"
-                />
-              </div>
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight">お問い合わせ</h1>
+            <p className="text-xl text-blue-100">
+              ご質問・ご相談はお気軽にどうぞ
+            </p>
+          </motion.div>
+        </div>
+      </section>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  メールアドレス <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition"
-                  placeholder="example@company.co.jp"
-                />
-              </div>
+      {/* Contact Form */}
+      <section className="py-24 lg:py-32 bg-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <Card>
+              <CardContent className="p-8 lg:p-12">
+                <form onSubmit={handleSubmit} className="space-y-8">
+                  <div className="space-y-3">
+                    <Label htmlFor="name">
+                      お名前 <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      placeholder="山田太郎"
+                    />
+                  </div>
 
-              <div>
-                <label
-                  htmlFor="company"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  会社名
-                </label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition"
-                  placeholder="株式会社〇〇"
-                />
-              </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="email">
+                      メールアドレス <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      placeholder="example@company.co.jp"
+                    />
+                  </div>
 
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  件名 <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition"
-                  placeholder="お問い合わせ内容"
-                />
-              </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="company">会社名</Label>
+                    <Input
+                      type="text"
+                      id="company"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      placeholder="株式会社〇〇"
+                    />
+                  </div>
 
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  メッセージ <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition resize-none"
-                  placeholder="お問い合わせ内容を入力してください"
-                />
-              </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="subject">
+                      件名 <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      required
+                      placeholder="お問い合わせ内容"
+                    />
+                  </div>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                className="w-full bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-              >
-                送信する
-              </motion.button>
-            </form>
+                  <div className="space-y-3">
+                    <Label htmlFor="message">
+                      メッセージ <span className="text-destructive">*</span>
+                    </Label>
+                    <Textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      rows={8}
+                      placeholder="お問い合わせ内容を入力してください"
+                    />
+                  </div>
+
+                  <Button type="submit" size="lg" className="w-full text-base">
+                    送信する
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
           </motion.div>
         </div>
       </section>
 
       {/* Contact Info */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 lg:py-32 bg-muted/50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold text-gray-900 mb-12 text-center"
+            className="text-4xl md:text-5xl font-bold tracking-tight mb-16 text-center"
           >
             その他のお問い合わせ方法
           </motion.h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              className="bg-white p-8 rounded-lg text-center"
             >
-              <div className="text-4xl mb-4">📞</div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                電話
-              </h3>
-              <p className="text-gray-600">03-1234-5678</p>
-              <p className="text-sm text-gray-500 mt-2">
-                平日 9:00 - 18:00
-              </p>
+              <Card className="text-center h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="text-5xl">📞</div>
+                  <h3 className="text-xl font-semibold">電話</h3>
+                  <p className="text-base font-medium">03-1234-5678</p>
+                  <p className="text-sm text-muted-foreground">
+                    平日 9:00 - 18:00
+                  </p>
+                </CardContent>
+              </Card>
             </motion.div>
 
             <motion.div
@@ -210,16 +187,15 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
-              className="bg-white p-8 rounded-lg text-center"
             >
-              <div className="text-4xl mb-4">✉️</div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                メール
-              </h3>
-              <p className="text-gray-600">info@company.co.jp</p>
-              <p className="text-sm text-gray-500 mt-2">
-                24時間受付
-              </p>
+              <Card className="text-center h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="text-5xl">✉️</div>
+                  <h3 className="text-xl font-semibold">メール</h3>
+                  <p className="text-base font-medium">info@company.co.jp</p>
+                  <p className="text-sm text-muted-foreground">24時間受付</p>
+                </CardContent>
+              </Card>
             </motion.div>
 
             <motion.div
@@ -227,17 +203,18 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               viewport={{ once: true }}
-              className="bg-white p-8 rounded-lg text-center"
             >
-              <div className="text-4xl mb-4">📍</div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                住所
-              </h3>
-              <p className="text-gray-600">
-                〒100-0001
-                <br />
-                東京都千代田区
-              </p>
+              <Card className="text-center h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="text-5xl">📍</div>
+                  <h3 className="text-xl font-semibold">住所</h3>
+                  <p className="text-base font-medium">
+                    〒100-0001
+                    <br />
+                    東京都千代田区
+                  </p>
+                </CardContent>
+              </Card>
             </motion.div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 
 export default function Achievements() {
   const projects = [
@@ -46,33 +47,28 @@ export default function Achievements() {
   ];
 
   return (
-    <div className="bg-white">
+    <div className="flex flex-col">
       {/* Page Header */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.h1
+      <section className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white py-24 lg:py-32">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl font-bold mb-4"
+            className="space-y-4"
           >
-            実績
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl"
-          >
-            これまでの主な実績をご紹介します
-          </motion.p>
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight">実績</h1>
+            <p className="text-xl text-blue-100">
+              これまでの主な実績をご紹介します
+            </p>
+          </motion.div>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <section className="py-24 lg:py-32 bg-muted/50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
@@ -80,12 +76,12 @@ export default function Achievements() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="text-center"
+                className="text-center space-y-3"
               >
-                <div className="text-4xl md:text-5xl font-bold text-blue-600 mb-2">
+                <div className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
                   {stat.number}
                 </div>
-                <div className="text-gray-600">{stat.label}</div>
+                <div className="text-base text-muted-foreground font-medium">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -93,19 +89,19 @@ export default function Achievements() {
       </section>
 
       {/* Projects */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 lg:py-32 bg-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-4xl font-bold text-gray-900 mb-12 text-center"
+            className="text-4xl md:text-5xl font-bold tracking-tight mb-16 text-center"
           >
             主なプロジェクト事例
           </motion.h2>
 
-          <div className="space-y-8">
+          <div className="max-w-5xl mx-auto space-y-8">
             {projects.map((project, index) => (
               <motion.div
                 key={index}
@@ -113,26 +109,39 @@ export default function Achievements() {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow"
               >
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                  {project.title}
-                </h3>
-                <div className="flex flex-wrap gap-4 text-sm text-gray-600 mb-4">
-                  <span>クライアント: {project.client}</span>
-                  <span>期間: {project.period}</span>
-                </div>
-                <p className="text-gray-700 mb-4">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <Card className="hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="p-8 lg:p-12 space-y-6">
+                    <CardTitle className="text-2xl md:text-3xl">
+                      {project.title}
+                    </CardTitle>
+                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                      <span className="flex items-center gap-2">
+                        <span className="font-medium">クライアント:</span>
+                        {project.client}
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <span className="font-medium">期間:</span>
+                        {project.period}
+                      </span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-8 lg:p-12 pt-0 space-y-6">
+                    <p className="text-base text-muted-foreground leading-relaxed">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.technologies.map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-4 py-1.5 rounded-full text-sm font-medium"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
               </motion.div>
             ))}
           </div>

@@ -2,6 +2,8 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Button from '@/components/ui/Button';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
 
 export default function Recruit() {
   const positions = [
@@ -52,43 +54,38 @@ export default function Recruit() {
   ];
 
   return (
-    <div className="bg-white">
+    <div className="flex flex-col">
       {/* Page Header */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.h1
+      <section className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white py-24 lg:py-32">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl font-bold mb-4"
+            className="space-y-4"
           >
-            採用情報
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl"
-          >
-            一緒に働く仲間を募集しています
-          </motion.p>
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight">採用情報</h1>
+            <p className="text-xl text-blue-100">
+              一緒に働く仲間を募集しています
+            </p>
+          </motion.div>
         </div>
       </section>
 
       {/* Message */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 lg:py-32 bg-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="max-w-4xl mx-auto text-center space-y-8"
           >
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
               私たちと一緒に働きませんか？
             </h2>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-muted-foreground leading-relaxed">
               最新の技術を使って社会に貢献したい、成長し続けたいという方を歓迎します。
               経験豊富なメンバーと共に、やりがいのあるプロジェクトに挑戦できる環境です。
             </p>
@@ -97,19 +94,19 @@ export default function Recruit() {
       </section>
 
       {/* Positions */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 lg:py-32 bg-muted/50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold text-gray-900 mb-12 text-center"
+            className="text-4xl md:text-5xl font-bold tracking-tight mb-16 text-center"
           >
             募集職種
           </motion.h2>
 
-          <div className="space-y-8">
+          <div className="max-w-5xl mx-auto space-y-8">
             {positions.map((position, index) => (
               <motion.div
                 key={index}
@@ -117,28 +114,35 @@ export default function Recruit() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-lg p-8 shadow-sm hover:shadow-lg transition-shadow"
               >
-                <div className="flex justify-between items-start mb-4">
-                  <h3 className="text-2xl font-bold text-gray-900">
-                    {position.title}
-                  </h3>
-                  <span className="bg-blue-100 text-blue-800 px-4 py-1 rounded-full text-sm font-medium">
-                    {position.type}
-                  </span>
-                </div>
-                <p className="text-gray-700 mb-4">{position.description}</p>
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">応募要件</h4>
-                  <ul className="space-y-2">
-                    {position.requirements.map((req, idx) => (
-                      <li key={idx} className="flex items-start">
-                        <span className="text-blue-600 mr-2">•</span>
-                        <span className="text-gray-700">{req}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <Card className="hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader className="p-8 lg:p-12">
+                    <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
+                      <CardTitle className="text-2xl md:text-3xl">
+                        {position.title}
+                      </CardTitle>
+                      <span className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap">
+                        {position.type}
+                      </span>
+                    </div>
+                    <CardDescription className="text-base leading-relaxed">
+                      {position.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="p-8 lg:p-12 pt-0">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-lg">応募要件</h4>
+                      <ul className="space-y-3">
+                        {position.requirements.map((req, idx) => (
+                          <li key={idx} className="flex items-start gap-3">
+                            <span className="text-primary mt-1">•</span>
+                            <span className="text-base text-muted-foreground">{req}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </CardContent>
+                </Card>
               </motion.div>
             ))}
           </div>
@@ -146,14 +150,14 @@ export default function Recruit() {
       </section>
 
       {/* Benefits */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 lg:py-32 bg-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold text-gray-900 mb-12 text-center"
+            className="text-4xl md:text-5xl font-bold tracking-tight mb-16 text-center"
           >
             福利厚生
           </motion.h2>
@@ -163,53 +167,40 @@ export default function Recruit() {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {benefits.map((benefit, index) => (
-              <div
-                key={index}
-                className="bg-gray-50 p-6 rounded-lg text-center"
-              >
-                <p className="text-gray-700">{benefit}</p>
-              </div>
+              <Card key={index} className="p-6 text-center">
+                <p className="text-base font-medium">{benefit}</p>
+              </Card>
             ))}
           </motion.div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-blue-600 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h2
+      <section className="py-24 lg:py-32 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-white">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold mb-6"
+            className="space-y-8"
           >
-            ご応募・お問い合わせ
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-xl mb-8"
-          >
-            ご質問やご応募は、お問い合わせページからお気軽にご連絡ください
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-          >
-            <Link
-              href="/contact"
-              className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-block"
-            >
-              お問い合わせ
-            </Link>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+              ご応募・お問い合わせ
+            </h2>
+            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
+              ご質問やご応募は、お問い合わせページからお気軽にご連絡ください
+            </p>
+            <div className="pt-4">
+              <Link href="/contact">
+                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-base px-8 py-6 h-auto">
+                  お問い合わせ
+                </Button>
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
